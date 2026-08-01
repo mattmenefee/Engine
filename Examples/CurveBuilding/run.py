@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+import sys
 import subprocess as p
                                      # Legacy Examples
 cases = [ "run_consistency.py",      # 26
@@ -11,7 +12,11 @@ cases = [ "run_consistency.py",      # 26
           "run_sabr.py"              # 59
          ]
 
+status = 0
 for c in cases:
-    cmd = "python3 " + c;
-    print ("Calling:", cmd)
-    p.call(cmd, shell=True)
+    cmd = [sys.executable, c]
+    print ("Calling:", " ".join(cmd))
+    if p.call(cmd) != 0:
+        status = 1
+
+sys.exit(status)
